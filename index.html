@@ -545,10 +545,7 @@
   function sync(){ if(btn) btn.textContent = root.dataset.theme === 'dark' ? 'LIGHT' : 'DARK'; }
   try {
     var saved = localStorage.getItem('xy-theme');
-    if (saved) { root.dataset.theme = saved; }
-    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
-      root.dataset.theme = 'dark';
-    }
+    if (saved === 'dark' || saved === 'light') { root.dataset.theme = saved; }
   } catch (e) { /* sandboxed storage: ignore silently */ }
   sync();
   if (btn) btn.addEventListener('click', function(){
