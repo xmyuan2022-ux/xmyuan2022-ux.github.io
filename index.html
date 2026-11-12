@@ -1,0 +1,612 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xiaoming Yuan · Associate Professor, Northeastern University</title>
+<meta name="description" content="Xiaoming Yuan (袁晓铭) is an Associate Professor and Ph.D. supervisor at Northeastern University at Qinhuangdao. Research interests: autonomous driving, edge intelligence, integrated sensing-communication-computation, generative artificial intelligence, federated learning, resource management.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+  :root{
+    --bg:#FAF8F4;
+    --surface:#FFFFFF;
+    --surface-2:#F3F0EA;
+    --ink:#1A1A17;
+    --body:#54514A;
+    --muted:#6C6860;
+    --line:#E5E0D5;
+    --accent:#2F5D50;
+    --accent-dark:#1E4038;
+    --accent-ink:#FFFFFF;
+    --accent-soft:#E7EFEA;
+    --tag-bg:#EDF2EE;
+    --tag-ink:#3C5A4D;
+    --gold:#8A5A1E;
+    --gold-bg:#F5EBDA;
+    --nav-bg:rgba(250,248,244,.88);
+    --shadow:0 1px 2px rgba(30,28,20,.05),0 8px 28px rgba(30,28,20,.07);
+    --serif:'Source Serif 4',Georgia,'Times New Roman',serif;
+    --sans:'Inter',-apple-system,'Segoe UI','Helvetica Neue',Arial,sans-serif;
+    --mono:'SFMono-Regular',Consolas,'Roboto Mono',monospace;
+  }
+  html[data-theme="dark"]{
+    --bg:#16181B;
+    --surface:#1E2126;
+    --surface-2:#242830;
+    --ink:#EAE8E2;
+    --body:#B6B2A9;
+    --muted:#9C988E;
+    --line:#2E323A;
+    --accent:#7CBAA4;
+    --accent-dark:#3F7F6B;
+    --accent-ink:#12211C;
+    --accent-soft:#22322C;
+    --tag-bg:#243028;
+    --tag-ink:#A9C9B8;
+    --gold:#D9B878;
+    --gold-bg:#3A3222;
+    --nav-bg:rgba(22,24,27,.88);
+    --shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--sans);
+    background:var(--bg);
+    color:var(--ink);
+    line-height:1.7;
+    font-size:16px;
+    -webkit-font-smoothing:antialiased;
+    transition:background .3s ease,color .3s ease;
+  }
+  a{color:var(--accent);text-decoration:none;transition:color .18s ease}
+  a:hover{text-decoration:underline;text-underline-offset:3px}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+
+  /* ---------- top nav ---------- */
+  header.nav{
+    position:sticky;top:0;z-index:50;
+    background:var(--nav-bg);
+    backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-inner{max-width:1140px;margin:0 auto;padding:0 28px;height:58px;display:flex;align-items:center;gap:18px}
+  .brand{font-family:var(--serif);font-weight:700;font-size:17px;color:var(--ink);letter-spacing:.2px;white-space:nowrap}
+  .brand span{color:var(--muted);font-weight:400;font-size:13.5px;margin-left:8px;letter-spacing:.5px;font-family:var(--sans)}
+  nav.links{margin-left:auto;display:flex;gap:2px;align-items:center;flex-wrap:wrap}
+  nav.links a{color:var(--muted);font-size:14.5px;padding:6px 11px;border-radius:8px;transition:all .18s ease;white-space:nowrap}
+  nav.links a:hover{color:var(--ink);background:var(--surface-2);text-decoration:none}
+  nav.links a.active{color:var(--accent);background:var(--accent-soft);font-weight:600}
+  .theme-btn{margin-left:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:var(--surface);cursor:pointer;display:flex;align-items:center;justify-content:center;
+    font-size:12px;letter-spacing:.5px;font-weight:600;transition:all .2s ease;color:var(--muted);flex-shrink:0}
+  .theme-btn:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* ---------- layout ---------- */
+  .wrap{max-width:1140px;margin:0 auto;padding:56px 28px 40px;display:grid;grid-template-columns:288px 1fr;gap:66px;align-items:start}
+  section{scroll-margin-top:80px}
+
+  /* ---------- sidebar ---------- */
+  aside.profile{position:sticky;top:92px}
+  .avatar{width:168px;height:168px;border-radius:50%;overflow:hidden;border:4px solid var(--surface);
+    box-shadow:var(--shadow);margin-bottom:22px;background:var(--surface-2)}
+  .avatar img{width:100%;height:100%;object-fit:cover;object-position:50% 26%;display:block}
+  .profile h1{font-family:var(--serif);font-size:33px;font-weight:700;letter-spacing:.2px;line-height:1.2}
+  .profile .cn{font-size:15px;color:var(--muted);letter-spacing:3px;margin-top:4px}
+  .profile .role{margin-top:14px;font-size:15.2px;color:var(--ink);font-weight:600;line-height:1.55}
+  .profile .org{font-size:14px;color:var(--muted);margin-top:3px;line-height:1.55}
+  .member-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:13px}
+  .member-chips span{font-size:12px;color:var(--tag-ink);background:var(--tag-bg);
+    padding:3px 9px;border-radius:99px;font-weight:600;letter-spacing:.2px}
+  .sidebar-divider{height:1px;background:var(--line);margin:20px 0}
+  .contact{list-style:none;font-size:13.8px;color:var(--muted)}
+  .contact li{display:flex;gap:10px;margin-bottom:9px;line-height:1.6;align-items:baseline}
+  .contact .k{flex:0 0 52px;font-size:11px;letter-spacing:1.1px;text-transform:uppercase;
+    color:var(--muted);opacity:.85;font-weight:600;padding-top:1px}
+  .contact .v{flex:1;min-width:0;color:var(--ink)}
+  .contact a{color:var(--ink);word-break:break-all}
+  .contact a:hover{color:var(--accent)}
+  .side-links{display:flex;gap:8px;margin-top:18px;flex-wrap:wrap}
+  .side-links a{display:inline-flex;align-items:center;font-size:13px;font-weight:600;color:var(--ink);
+    background:var(--surface);border:1px solid var(--line);padding:6px 12px;border-radius:99px;transition:all .18s ease}
+  .side-links a:hover{border-color:var(--accent);color:var(--accent);text-decoration:none;box-shadow:var(--shadow)}
+  .recruit-hint{margin-top:22px;padding:13px 15px;border-radius:13px;background:var(--accent-soft);
+    font-size:13.5px;color:var(--accent);line-height:1.65;border:1px dashed rgba(47,93,80,.42)}
+  html[data-theme="dark"] .recruit-hint{border-color:rgba(124,186,164,.42)}
+  .recruit-hint b{font-weight:700}
+  .recruit-hint a{color:inherit;font-weight:700}
+
+  /* ---------- main ---------- */
+  main{min-width:0}
+  .hero h2{font-family:var(--serif);font-size:39px;font-weight:700;line-height:1.24;letter-spacing:-.5px}
+  .hero h2 em{font-style:normal;color:var(--accent)}
+  .hero h2 .cn{font-size:19px;color:var(--muted);font-weight:400;letter-spacing:2px;margin-left:6px}
+  .hero p{margin-top:18px;color:var(--body);font-size:16.2px;line-height:1.85}
+  .hero p b{color:var(--ink);font-weight:600}
+  .interests{margin-top:26px}
+  .interests h4{font-size:11.5px;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);
+    font-weight:700;margin-bottom:10px}
+  .interest-chips{display:flex;flex-wrap:wrap;gap:7px}
+  .interest-chips span{font-size:13.5px;font-weight:600;color:var(--tag-ink);background:var(--tag-bg);
+    padding:6px 13px;border-radius:99px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+  .stat{background:var(--surface);border:1px solid var(--line);border-radius:13px;padding:14px 8px;text-align:center}
+  .stat .num{font-family:var(--serif);font-size:25px;font-weight:700;color:var(--accent);line-height:1.25}
+  .stat .lbl{font-size:12.5px;color:var(--muted);margin-top:3px;line-height:1.45}
+
+  /* ---------- section ---------- */
+  section{margin-top:70px}
+  .sec-head{display:flex;align-items:baseline;gap:13px;margin-bottom:24px}
+  .sec-head h3{font-family:var(--serif);font-size:27px;font-weight:700;letter-spacing:-.2px;white-space:nowrap}
+  .sec-head .en{font-size:11px;color:var(--muted);letter-spacing:2px;text-transform:uppercase;font-weight:600}
+  .sec-head::after{content:'';flex:1;height:1px;background:var(--line);align-self:center;margin-left:4px}
+
+  /* timeline */
+  .timeline{list-style:none;position:relative;padding-left:26px}
+  .timeline::before{content:'';position:absolute;left:5px;top:9px;bottom:9px;width:1px;background:var(--line)}
+  .timeline li{position:relative;padding:0 0 18px}
+  .timeline li:last-child{padding-bottom:0}
+  .timeline li::before{content:'';position:absolute;left:-24px;top:7px;width:9px;height:9px;border-radius:50%;
+    background:var(--bg);border:1.5px solid var(--accent)}
+  .timeline li.now::before{background:var(--accent)}
+  .timeline .yr{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);letter-spacing:.3px}
+  .timeline .role{font-size:15.3px;font-weight:600;color:var(--ink);margin-top:2px;line-height:1.55}
+  .timeline .place{font-size:13.8px;color:var(--muted);margin-top:1px;line-height:1.55}
+
+  /* publications */
+  .pub{display:flex;gap:16px;padding:16px 6px 15px;border-bottom:1px solid var(--line);transition:background .18s ease}
+  .pub:last-of-type{border-bottom:none}
+  .pub:hover{background:var(--surface-2);border-radius:11px}
+  .pub .yr{font-family:var(--mono);font-size:12.5px;font-weight:700;color:var(--accent);width:38px;flex-shrink:0;padding-top:2px;letter-spacing:.2px}
+  .pub .body{min-width:0;flex:1}
+  .pub .title{font-size:15.6px;font-weight:600;line-height:1.55;color:var(--ink);letter-spacing:-.1px}
+  .pub .gloss{font-size:13.2px;color:var(--muted);font-style:italic;line-height:1.5;margin-top:3px}
+  .pub .authors{font-size:13.3px;color:var(--muted);margin-top:5px;line-height:1.55}
+  .pub .authors i{font-style:normal;font-weight:700;color:var(--accent)}
+  .pub .meta{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-top:6px;font-size:13px}
+  .pub .venue{font-style:italic;font-weight:600;color:var(--ink)}
+  .pub .vol{color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.1px}
+  .tags{display:inline-flex;flex-wrap:wrap;gap:5px}
+  .tags span{font-size:11px;font-weight:700;letter-spacing:.2px;color:var(--tag-ink);background:var(--tag-bg);
+    padding:2px 7px;border-radius:5px;white-space:nowrap}
+  .tags span.gold{color:var(--gold);background:var(--gold-bg)}
+  .pub-more{margin-top:20px;font-size:13.5px;color:var(--muted)}
+
+  /* projects */
+  .proj-group{margin-bottom:22px}
+  .proj-group h4{font-size:11.5px;color:var(--muted);font-weight:700;letter-spacing:1.8px;
+    text-transform:uppercase;margin-bottom:11px}
+  .proj{display:flex;gap:13px;background:var(--surface);border:1px solid var(--line);
+    border-radius:13px;padding:15px 19px;margin-bottom:9px}
+  .proj .badge{flex-shrink:0;align-self:flex-start;font-size:11px;font-weight:700;color:var(--accent-ink);
+    background:var(--accent);padding:3px 9px;border-radius:99px;margin-top:2px;white-space:nowrap;letter-spacing:.6px}
+  .proj .badge.sub{background:transparent;color:var(--muted);border:1px solid var(--line)}
+  .proj .t{font-size:15.2px;font-weight:600;line-height:1.55}
+  .proj .m{font-size:12.5px;color:var(--muted);margin-top:4px;font-family:var(--mono);letter-spacing:.2px}
+
+  /* awards */
+  .honors{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .honor{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);align-items:baseline}
+  .honor .y{font-family:var(--mono);font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:.2px;
+    flex:0 0 62px}
+  .honor .t{font-size:14.2px;font-weight:500;line-height:1.55}
+
+  /* teaching & service */
+  .duo{display:grid;grid-template-columns:1fr 1fr;gap:44px}
+  .duo h4{font-size:11.5px;font-weight:700;letter-spacing:1.8px;text-transform:uppercase;color:var(--muted);margin-bottom:11px}
+  .duo ul{list-style:none;font-size:14px;color:var(--muted)}
+  .duo ul li{padding:7px 0 7px 16px;position:relative;border-bottom:1px solid var(--line);line-height:1.6}
+  .duo ul li:last-child{border-bottom:none}
+  .duo ul li::before{content:'';position:absolute;left:1px;top:14px;width:4px;height:4px;border-radius:50%;background:var(--accent);opacity:.55}
+  .duo ul li b{color:var(--ink);font-weight:600}
+
+  /* openings CTA */
+  .recruit{background:linear-gradient(150deg,var(--accent) 0%,var(--accent-dark) 100%);
+    color:#fff;border-radius:16px;padding:34px 36px;box-shadow:var(--shadow)}
+  .recruit h4{font-family:var(--serif);font-size:22px;font-weight:700;letter-spacing:-.2px;line-height:1.35}
+  .recruit p{font-size:14.8px;margin-top:11px;opacity:.95;line-height:1.8}
+  .recruit p b{font-weight:700}
+  .recruit .rows{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}
+  .recruit .rows span{font-size:12.8px;font-weight:600;background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.25);padding:6px 13px;border-radius:99px}
+  .recruit a{color:#fff;font-weight:700;border-bottom:1px solid rgba(255,255,255,.55)}
+  .recruit a:hover{text-decoration:none;border-bottom-color:#fff}
+
+  footer{border-top:1px solid var(--line);margin-top:86px;padding:28px 28px 40px;text-align:center;
+    font-size:13px;color:var(--muted);line-height:1.8}
+
+  #top-btn{position:fixed;right:26px;bottom:26px;width:42px;height:42px;border-radius:50%;
+    background:var(--accent);color:var(--accent-ink);border:none;cursor:pointer;font-size:15px;
+    box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:all .3s ease;z-index:60}
+  #top-btn.show{opacity:1;pointer-events:auto}
+
+  /* ---------- reveal: progressive enhancement, visible by default ---------- */
+  .reveal{opacity:1;transform:none}
+  html.js .reveal{opacity:0;transform:translateY(20px);
+    transition:opacity .65s cubic-bezier(.2,.7,.3,1),transform .65s cubic-bezier(.2,.7,.3,1)}
+  html.js .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){
+    html.js .reveal{opacity:1;transform:none;transition:none}
+    html{scroll-behavior:auto}
+  }
+
+  /* ---------- responsive ---------- */
+  @media(max-width:1040px){
+    nav.links a{padding:6px 8px;font-size:13.5px}
+    .brand span{display:none}
+    .wrap{gap:44px}
+  }
+  @media(max-width:960px){
+    .wrap{grid-template-columns:1fr;gap:38px;padding-top:36px}
+    aside.profile{position:static;display:flex;flex-wrap:wrap;gap:24px;align-items:flex-start}
+    .avatar{width:130px;height:130px;margin-bottom:0;flex-shrink:0}
+    .profile-info{flex:1;min-width:220px}
+    .recruit-hint{display:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .honors,.duo{grid-template-columns:1fr;gap:0}
+    .duo{gap:26px}
+    .hero h2{font-size:29px}
+  }
+  @media(max-width:760px){
+    nav.links{display:none}
+    .wrap{padding:26px 18px 30px}
+    header.nav .nav-inner{padding:0 18px}
+    .hero h2{font-size:25px}
+    .hero h2 .cn{display:block;margin-left:0;margin-top:4px}
+    .sec-head h3{font-size:21px}
+    .sec-head .en{display:none}
+    .recruit{padding:26px 22px}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-inner">
+    <div class="brand">Xiaoming Yuan<span>袁晓铭</span></div>
+    <nav class="links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#pubs">Publications</a>
+      <a href="#projects">Projects</a>
+      <a href="#awards">Awards</a>
+      <a href="#teaching">Teaching</a>
+      <a href="#openings">Openings</a>
+      <button class="theme-btn" id="themeBtn" title="Toggle theme" aria-label="Toggle theme">DARK</button>
+    </nav>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="profile">
+    <div class="avatar"><img src="assets/photo.jpg" alt="Xiaoming Yuan"></div>
+    <div class="profile-info">
+      <h1>Xiaoming Yuan</h1>
+      <div class="cn">袁 晓 铭</div>
+      <div class="role">Associate Professor (Level-1)<br>Ph.D. Supervisor</div>
+      <div class="org">School of Computer and Communication Engineering,<br>Northeastern University, Qinhuangdao</div>
+      <div class="org">Director, Computer Science Program,<br>Sydney Smart Technology College</div>
+      <div class="member-chips">
+        <span>IEEE Senior Member</span>
+        <span>CCF Senior Member</span>
+        <span>CIC Senior Member</span>
+      </div>
+      <div class="sidebar-divider"></div>
+      <ul class="contact">
+        <li><span class="k">Email</span><span class="v"><a href="mailto:yuanxiaoming@neuq.edu.cn">yuanxiaoming@neuq.edu.cn</a><br><a href="mailto:xmyuan2013@163.com">xmyuan2013@163.com</a></span></li>
+        <li><span class="k">Office</span><span class="v">Room 112, School of Computer Science Building, Qinhuangdao 066004</span></li>
+        <li><span class="k">Group</span><span class="v">Intelligent Connected and Advanced Computing Technology and Applications</span></li>
+      </ul>
+      <div class="side-links">
+        <a href="mailto:yuanxiaoming@neuq.edu.cn">Email</a>
+        <a href="https://ieeexplore.ieee.org/author/37085646998" target="_blank" rel="noopener">IEEE Xplore</a>
+        <a href="https://sstc.neuq.edu.cn/info/1131/1867.htm" target="_blank" rel="noopener">Faculty Page</a>
+      </div>
+      <div class="recruit-hint">
+        <b>Recruiting year-round:</b> Ph.D. students, M.Sc. students and undergraduate interns. <a href="#openings">Details</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN ================= -->
+  <main>
+
+    <!-- ABOUT -->
+    <section id="about" class="hero reveal">
+      <h2>Hi, I am <em>Xiaoming Yuan</em><span class="cn">（袁晓铭）</span></h2>
+
+      <p>
+        I received my Ph.D. in Communication and Information Systems from <b>Xidian University</b>, and was a joint Ph.D. student in <b>Prof. Xuemin (Sherman) Shen</b>'s group at the <b>University of Waterloo</b>. I was a visiting scholar with <b>Prof. Victor C. M. Leung</b> and <b>Prof. Fei Yu</b> at Shenzhen University, and a postdoctoral fellow at <b>Nanyang Technological University</b>. I am an IEEE Senior Member, a Senior Member of the China Computer Federation (CCF), and a Senior Member of the China Institute of Communications (CIC).
+      </p>
+      <p>
+        I was selected for the 10th <b>CAST Young Elite Scientists Sponsorship Program</b>, the 2026 <b>Hebei Natural Science Foundation for Young Scientists (Category B, formerly Hebei Excellent Young Scientist)</b>, and the 2025–2026 <b>World's Top 2% Scientists</b> list. I currently teach at the School of Computer and Communication Engineering, Northeastern University at Qinhuangdao, where I serve as Director of the Computer Science program at the Sydney Smart Technology College and lead the Intelligent Connected and Advanced Computing Technology and Applications group. Together with the Qinhuangdao Municipal Transport Bureau, we established the city's first <b>Intelligent Transportation Research Center</b>. I have published more than 60 papers as first or corresponding author (including 2 ESI highly cited papers), received 5 best paper awards at international conferences, and hold 8 granted patents (1 transferred). I have led more than 10 national and provincial projects as PI.
+      </p>
+
+      <div class="interests">
+        <h4>Research Interests</h4>
+        <div class="interest-chips">
+          <span>Autonomous Driving</span>
+          <span>Edge Intelligence</span>
+          <span>Integrated Sensing, Communication and Computation</span>
+          <span>Generative Artificial Intelligence</span>
+          <span>Federated Learning</span>
+          <span>Resource Management</span>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="num">60+</div><div class="lbl">Papers as first or<br>corresponding author</div></div>
+        <div class="stat"><div class="num">2</div><div class="lbl">ESI highly<br>cited papers</div></div>
+        <div class="stat"><div class="num">8</div><div class="lbl">Granted<br>patents</div></div>
+        <div class="stat"><div class="num">10+</div><div class="lbl">Projects<br>as PI</div></div>
+      </div>
+    </section>
+
+    <!-- EXPERIENCE -->
+    <section id="experience" class="reveal">
+      <div class="sec-head"><h3>Education &amp; Experience</h3><span class="en">Record</span></div>
+      <ul class="timeline">
+        <li class="now"><div class="yr">2023.01 – present</div><div class="role">Associate Professor</div><div class="place">School of Computer and Communication Engineering, Northeastern University at Qinhuangdao</div></li>
+        <li><div class="yr">2022.12 – 2025.01</div><div class="role">Postdoctoral Fellow</div><div class="place">School of Computer Science and Engineering, Nanyang Technological University</div></li>
+        <li><div class="yr">2021.11 – 2022.04</div><div class="role">Visiting Scholar</div><div class="place">Guangming Laboratory, Artificial Intelligence and Digital Economy Laboratory of Guangdong; College of Computer Science and Software Engineering, Shenzhen University</div></li>
+        <li><div class="yr">2018.07 – 2022.12</div><div class="role">Lecturer</div><div class="place">School of Computer and Communication Engineering, Northeastern University at Qinhuangdao</div></li>
+        <li><div class="yr">2016.09 – 2017.09</div><div class="role">Joint Ph.D. Student</div><div class="place">Department of Electrical and Computer Engineering, University of Waterloo</div></li>
+        <li><div class="yr">2012.09 – 2018.06</div><div class="role">Ph.D., Communication and Information Systems</div><div class="place">School of Telecommunications Engineering, Xidian University</div></li>
+        <li><div class="yr">2008.09 – 2012.07</div><div class="role">B.Eng.</div><div class="place">School of Electrical Engineering and Automation, Henan Polytechnic University</div></li>
+      </ul>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="pubs" class="reveal">
+      <div class="sec-head"><h3>Publications</h3><span class="en">* corresponding author</span></div>
+
+      <article class="pub"><div class="yr">2026</div><div class="body">
+        <div class="title">Enhancing Service Function Chain Performance in SDN/NFV-Enabled Space-Air-Ground Integrated Vehicular Networks: A Three-Sided Stable Matching Approach</div>
+        <div class="authors">Mengqiu Tian, <i>Xiaoming Yuan*</i>, Ni Tian, Hongwei Ding, Celimuge Wu, Zhu Han</div>
+        <div class="meta"><span class="venue">IEEE Transactions on Mobile Computing</span><span class="vol">vol. 25, no. 10, pp. 17566–17581</span><span class="tags"><span>CCF-A</span><span>Q1 Top</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2026</div><div class="body">
+        <div class="title">Diffusion-DDPG: An Edge Intelligence Offloading Algorithm Empowering Agentic AI for Autonomous Decision-Making</div>
+        <div class="authors"><i>Xiaoming Yuan</i>, Songyu Wang, Aiwen Wang, Ning Zhang, Qiang Ye, Lei Yan, Xi Jin</div>
+        <div class="meta"><span class="venue">IEEE Transactions on Cognitive Communications and Networking</span><span class="vol">vol. 12, pp. 8762–8775</span><span class="tags"><span>Q1 Top</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2026</div><div class="body">
+        <div class="title">RA-MoE: Efficient Edge Federated Learning for Emotion Recognition Based on Resource-Aware Scheduling and Mixture-of-Experts Model</div>
+        <div class="authors">Aiwen Wang, <i>Xiaoming Yuan*</i>, Haidong Kang, Changle Li, Ning Zhang, Celimuge Wu, Jalel Ben Othman</div>
+        <div class="meta"><span class="venue">IEEE INFOCOM 2026</span><span class="vol">Tokyo, Japan, 18–21 May 2026</span><span class="tags"><span>CCF-A</span><span>Conference</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2026</div><div class="body">
+        <div class="title">面向智能体互联网的 AIGC 任务分布式自适应智能卸载策略</div>
+        <div class="gloss">Distributed adaptive intelligent offloading of AIGC tasks for the Internet of Agents</div>
+        <div class="authors"><i>袁晓铭</i>, 张馨灵, 邓庆绪, 李长乐, 王嘉诚, 策力木格</div>
+        <div class="meta"><span class="venue">通信学报 (Journal on Communications)</span><span class="vol">vol. 47, no. 7, pp. 65–79</span><span class="tags"><span>CCF T1</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2025</div><div class="body">
+        <div class="title">Digital Twin-Driven MADRL Approaches for Communication-Computing-Control Co-Optimization</div>
+        <div class="authors"><i>Xiaoming Yuan</i>, Hansen Tian, Xinling Zhang, Hongyang Du, Ning Zhang, Kaibin Huang, Lin Cai</div>
+        <div class="meta"><span class="venue">IEEE Journal on Selected Areas in Communications</span><span class="vol">vol. 43, no. 10, pp. 3596–3611</span><span class="tags"><span>CCF-A</span><span>Q1 Top</span><span>IF 17.2</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2025</div><div class="body">
+        <div class="title">数字孪生架构下基于 GAN 增强的多智能体深度强化学习边缘推理与异构资源协同优化</div>
+        <div class="gloss">GAN-enhanced multi-agent deep reinforcement learning for edge inference and heterogeneous resource co-optimization in digital twin architectures</div>
+        <div class="authors"><i>袁晓铭</i>, 田汉森, 黄锟达, 邓庆绪, 康嘉文, 李长乐, 段续庭</div>
+        <div class="meta"><span class="venue">计算机学报 (Chinese Journal of Computers)</span><span class="vol">vol. 48, no. 8, pp. 1763–1780</span><span class="tags"><span>CCF-A 中文</span><span>CCF T1</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2024</div><div class="body">
+        <div class="title">Low-Cost Federated Broad Learning for Privacy-Preserved Knowledge Sharing in the RIS-Aided Internet of Vehicles</div>
+        <div class="authors"><i>Xiaoming Yuan</i>, Jiahui Chen, Ning Zhang, Qiang Ye*, Changle Li, Chunsheng Zhu, Xuemin (Sherman) Shen</div>
+        <div class="meta"><span class="venue">Engineering</span><span class="vol">vol. 33, no. 2, pp. 178–190</span><span class="tags"><span>CAE Journal</span><span>Q1</span><span>IF 12.8</span><span class="gold">High-Impact Paper</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2024</div><div class="body">
+        <div class="title">Efficient IoV Resource Management Through Enhanced Clustering, Matching, and Offloading in DT-Enabled Edge Computing</div>
+        <div class="authors"><i>Xiaoming Yuan</i>, Wenyuan Zhang, Jiayu Yang, Minrui Xu, Dusit Niyato, Qingxu Deng, Changle Li</div>
+        <div class="meta"><span class="venue">IEEE Internet of Things Journal</span><span class="vol">vol. 11, no. 18, pp. 30172–30186</span><span class="tags"><span>Q1</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2023</div><div class="body">
+        <div class="title">FedSTN: Graph Representation Driven Federated Learning for Edge Computing Enabled Urban Traffic Flow Prediction</div>
+        <div class="authors"><i>Xiaoming Yuan</i>, Jiahui Chen, Jiayu Yang, Ning Zhang, Tingting Yang*, Tao Han, Amir Taherkordi</div>
+        <div class="meta"><span class="venue">IEEE Transactions on Intelligent Transportation Systems</span><span class="vol">vol. 24, no. 8</span><span class="tags"><span>Q1 Top</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2023</div><div class="body">
+        <div class="title">A MEC Offloading Strategy Based on Improved DQN and Simulated Annealing for Internet of Behavior</div>
+        <div class="authors"><i>Xiaoming Yuan</i>, Hansen Tian, Zedan Zhang, Zheyu Zhao, Lei Liu, Arun Kumar Sangaiah, Keping Yu</div>
+        <div class="meta"><span class="venue">ACM Transactions on Sensor Networks</span><span class="vol">vol. 19, no. 2</span><span class="tags"><span>CCF-B</span><span class="gold">Highly Cited</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2022</div><div class="body">
+        <div class="title">Digital Twin Driven Vehicular Task Offloading and IRS Configuration in the Internet of Vehicles</div>
+        <div class="authors"><i>Xiaoming Yuan</i>, Jiahui Chen, Ning Zhang, Jianbing Ni, Fei Richard Yu, Victor C. M. Leung</div>
+        <div class="meta"><span class="venue">IEEE Transactions on Intelligent Transportation Systems</span><span class="vol">vol. 23, no. 12, pp. 24290–24304</span><span class="tags"><span>Q1 Top</span></span></div>
+      </div></article>
+
+      <article class="pub"><div class="yr">2021</div><div class="body">
+        <div class="title">A Federated Bidirectional Connection Broad Learning Scheme for Secure Data Sharing in Internet of Vehicles</div>
+        <div class="authors"><i>Xiaoming Yuan</i>, Jiahui Chen, Ning Zhang, Xiaojie Fang, Didi Liu</div>
+        <div class="meta"><span class="venue">China Communications</span><span class="vol">vol. 18, no. 7, pp. 117–133</span><span class="tags"><span>SCI</span></span></div>
+      </div></article>
+
+      <p class="pub-more">Full publication list on the <a href="https://ieeexplore.ieee.org/author/37085646998" target="_blank" rel="noopener">IEEE Xplore author page</a>.</p>
+    </section>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="reveal">
+      <div class="sec-head"><h3>Research Projects</h3><span class="en">As PI</span></div>
+
+      <div class="proj-group">
+        <h4>Ongoing</h4>
+        <div class="proj"><span class="badge">PI</span><div><div class="t">National Natural Science Foundation of China, General Program — Digital-twin-enabled flexible on-demand multi-dimensional resource optimization and scheduling for the Internet of Vehicles</div><div class="m">2024.01 – 2027.12</div></div></div>
+        <div class="proj"><span class="badge">PI</span><div><div class="t">Hebei Natural Science Foundation for Young Scientists (Category B) — Twin-enhanced decision-making for autonomous driving under resource and security constraints</div><div class="m">2026.01 – 2028.12</div></div></div>
+        <div class="proj"><span class="badge">PI</span><div><div class="t">Open Fund, Hubei Key Laboratory of Big Data Intelligence and Industry Applications — Multimodal transfer learning and model privacy-security integration for heterogeneous data domains</div><div class="m">2026.01 – 2027.12</div></div></div>
+      </div>
+
+      <div class="proj-group">
+        <h4>Completed</h4>
+        <div class="proj"><span class="badge sub">PI</span><div><div class="t">National Natural Science Foundation of China, Young Scientists Program — Communication and computation resource allocation for wireless body area networks based on cloud-edge collaboration and user preference</div><div class="m">2020.01 – 2022.12</div></div></div>
+        <div class="proj"><span class="badge sub">PI</span><div><div class="t">Hebei Natural Science Foundation, General Program — Low-power and low-latency resource balancing for coexisting wireless body area networks enabled by edge computing</div><div class="m">2020.01 – 2022.12</div></div></div>
+        <div class="proj"><span class="badge sub">PI</span><div><div class="t">Key Project of Science and Technology Research, Hebei Provincial Department of Education — Joint resource allocation and data sharing for digital-twin Internet of Vehicles</div><div class="m">2022.01 – 2024.12</div></div></div>
+        <div class="proj"><span class="badge sub">PI</span><div><div class="t">Open Fund, State Key Laboratory of Vehicle-Road Integrated Intelligent Transportation — Spatio-temporal traffic flow prediction based on secure data sharing</div><div class="m">2024.07 – 2025.07</div></div></div>
+        <div class="proj"><span class="badge sub">PI</span><div><div class="t">National Project Cultivation Fund, Fundamental Research Funds for the Central Universities — Data sharing mechanism for digital-twin Internet of Vehicles</div><div class="m">2022.01 – 2023.12</div></div></div>
+        <div class="proj"><span class="badge sub">Participant</span><div><div class="t">National Key R&amp;D Program, "Networked Collaborative Manufacturing and Smart Factory" — Sub-project on hybrid business flow fusion and scheduling</div><div class="m">2019.06 – 2022.05</div></div></div>
+      </div>
+    </section>
+
+    <!-- AWARDS -->
+    <section id="awards" class="reveal">
+      <div class="sec-head"><h3>Awards &amp; Honors</h3><span class="en">Record</span></div>
+      <div class="honors">
+        <div class="honor"><div class="y">2026</div><div class="t">Hebei Natural Science Foundation for Young Scientists, Category B (formerly Hebei Excellent Young Scientist)</div></div>
+        <div class="honor"><div class="y">2025–2026</div><div class="t">World's Top 2% Scientists</div></div>
+        <div class="honor"><div class="y">2024</div><div class="t">10th CAST Young Elite Scientists Sponsorship Program</div></div>
+        <div class="honor"><div class="y">2024–2026</div><div class="t">Outstanding Teacher, Northeastern University at Qinhuangdao</div></div>
+        <div class="honor"><div class="y">2024</div><div class="t">Outstanding Master's Thesis Advisor, China Metallurgical Education Society</div></div>
+        <div class="honor"><div class="y">2022–2023</div><div class="t">Outstanding Master's Thesis Advisor, Hebei Province</div></div>
+        <div class="honor"><div class="y">2023</div><div class="t">National First Prize, National Simulation Innovation Application Competition (undergraduate track, advisor)</div></div>
+        <div class="honor"><div class="y">2022</div><div class="t">ACM China Rising Star Award, Qinhuangdao Chapter</div></div>
+        <div class="honor"><div class="y">2020–2025</div><div class="t">Outstanding Advisor for Innovation and Entrepreneurship Education</div></div>
+        <div class="honor"><div class="y">5 times</div><div class="t">Best Paper Award at international conferences</div></div>
+      </div>
+    </section>
+
+    <!-- TEACHING & SERVICE -->
+    <section id="teaching" class="reveal">
+      <div class="sec-head"><h3>Teaching &amp; Service</h3><span class="en">Record</span></div>
+      <div class="duo">
+        <div>
+          <h4>Courses</h4>
+          <ul>
+            <li>Computer Networks <b>(undergraduate, 40 hours)</b></li>
+            <li>Engineering Communication <b>(undergraduate)</b></li>
+            <li>Distributed Database Systems <b>(graduate, 32 hours)</b></li>
+            <li>Advanced Computer Networks <b>(graduate)</b></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Academic Service</h4>
+          <ul>
+            <li>Young Editorial Board: <b>China Communications</b>, <b>Electronics and Signal Processing</b>, <b>Advanced Information and Communication</b>, <b>Intelligent Networking and Computing</b>, <b>Telecommunication Engineering</b></li>
+            <li>Guest Editor, <b>Mathematics</b> (special issue)</li>
+            <li>Organizing Committee Chair, <b>ECCST 2025</b></li>
+            <li>Reviewer: IEEE <b>JSAC, TMC, TCCN, TWC, TITS, TVT, TNSE, IoTJ</b></li>
+            <li>TPC Member: IEEE <b>Globecom, ICC, VTC, WCNC, PIMRC, Trustcom, SmartIoT</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- OPENINGS -->
+    <section id="openings" class="reveal">
+      <div class="sec-head"><h3>Openings</h3><span class="en">Admissions</span></div>
+      <div class="recruit">
+        <h4>The group recruits Ph.D. students, M.Sc. students and undergraduate interns year-round</h4>
+        <p>
+          (1) One Ph.D. student per year (direct B.Sc.-to-Ph.D., combined M.Sc.-Ph.D., or application-based). (2) Four to six M.Sc. students per year (both academic and professional master's programs in the School of Computer Science). Students from communications, computer science, electrical engineering, mathematics, software and control backgrounds are welcome. If you are interested, please send an email with your CV to <b>yuanxiaoming@neuq.edu.cn</b> or <b>xmyuan2013@163.com</b>.
+        </p>
+        <p>
+          I supervise 2 Ph.D. students and 14 M.Sc. students, and have supervised 7 graduates. Students are supported in internships; graduates have joined State Grid, China Telecom, Tencent Maps, Bilibili, DeepThinking, Mercedes-Benz and XPeng Motors.
+        </p>
+        <div class="rows">
+          <span>1 Ph.D. / year</span>
+          <span>4–6 M.Sc. / year</span>
+          <span>Undergraduate interns</span>
+          <span><a href="mailto:yuanxiaoming@neuq.edu.cn">yuanxiaoming@neuq.edu.cn</a></span>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<footer>
+  © 2026 Xiaoming Yuan · Northeastern University at Qinhuangdao
+</footer>
+
+<button id="top-btn" title="Back to top" aria-label="Back to top">TOP</button>
+
+<script>
+(function(){
+  var root = document.documentElement;
+
+  /* ---------- theme: storage errors must never break the page ---------- */
+  var btn = document.getElementById('themeBtn');
+  function sync(){ if(btn) btn.textContent = root.dataset.theme === 'dark' ? 'LIGHT' : 'DARK'; }
+  try {
+    var saved = localStorage.getItem('xy-theme');
+    if (saved) { root.dataset.theme = saved; }
+    else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      root.dataset.theme = 'dark';
+    }
+  } catch (e) { /* sandboxed storage: ignore silently */ }
+  sync();
+  if (btn) btn.addEventListener('click', function(){
+    root.dataset.theme = (root.dataset.theme === 'dark') ? 'light' : 'dark';
+    try { localStorage.setItem('xy-theme', root.dataset.theme); } catch (e) {}
+    sync();
+  });
+
+  /* ---------- reveal: graceful, with hard fallback ---------- */
+  var items = [].slice.call(document.querySelectorAll('.reveal'));
+  function showAll(){ for (var i=0;i<items.length;i++) items[i].classList.add('in'); }
+  try {
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); }
+        });
+      }, { threshold: 0.05, rootMargin: '0px 0px -5% 0px' });
+      for (var i=0;i<items.length;i++) io.observe(items[i]);
+      setTimeout(function(){
+        for (var i=0;i<items.length;i++){
+          var el = items[i];
+          if (!el.classList.contains('in') && el.getBoundingClientRect().top < window.innerHeight) {
+            el.classList.add('in');
+          }
+        }
+      }, 1200);
+    } else { showAll(); }
+  } catch (e) { showAll(); }
+  window.addEventListener('load', function(){ setTimeout(showAll, 2500); });
+
+  /* ---------- scroll spy ---------- */
+  try {
+    var secs = [].slice.call(document.querySelectorAll('main section[id]'));
+    var links = [].slice.call(document.querySelectorAll('nav.links a'));
+    if ('IntersectionObserver' in window) {
+      var spy = new IntersectionObserver(function(entries){
+        entries.forEach(function(en){
+          if (en.isIntersecting) {
+            for (var i=0;i<links.length;i++){
+              links[i].classList.toggle('active', links[i].getAttribute('href') === '#' + en.target.id);
+            }
+          }
+        });
+      }, { rootMargin: '-25% 0px -65% 0px' });
+      for (var i=0;i<secs.length;i++) spy.observe(secs[i]);
+    }
+  } catch (e) {}
+
+  /* ---------- back to top ---------- */
+  var topBtn = document.getElementById('top-btn');
+  window.addEventListener('scroll', function(){
+    if (topBtn) topBtn.classList.toggle('show', window.scrollY > 480);
+  }, { passive: true });
+  if (topBtn) topBtn.addEventListener('click', function(){
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+})();
+</script>
+</body>
+</html>
